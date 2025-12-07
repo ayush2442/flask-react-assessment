@@ -8,6 +8,9 @@ import { Dashboard, NotFound } from 'frontend/pages';
 import AppLayout from 'frontend/pages/app-layout/app-layout';
 import { AsyncError } from 'frontend/types';
 
+import TasksPage from '../pages/dashboard/tasks.page';
+
+
 const App = () => {
   const { getAccountDetails } = useAccountContext();
   const { logout } = useAuthContext();
@@ -34,7 +37,9 @@ export const protectedRoutes = [
     element: <App />,
     children: [
       { path: '', element: <Dashboard /> },
+      { path: 'tasks', element: <TasksPage /> },   // 👈 NEW ROUTE
       { path: '*', element: <NotFound /> },
     ],
   },
 ];
+
